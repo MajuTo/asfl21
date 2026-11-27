@@ -212,26 +212,6 @@ input[type=checkbox] {
     box-shadow: 0 0 0 .25rem rgba(181, 0, 58, .25);
 }
 
-#main-nav .navbar-nav .nav-link {
-    color: #777;
-    padding: 10px 12px;
-    white-space: nowrap;
-    border-top: 5px solid transparent;
-}
-
-#main-nav .navbar-nav .nav-link:hover {
-    color: #000;
-    border-top-color: #B5003A;
-}
-
-#main-nav .navbar-nav .nav-link.active,
-#main-nav .navbar-nav .nav-link.show,
-#main-nav .navbar-nav .nav-link.active:hover {
-    color: #fff;
-    background-color: rgba(227, 85, 130, .5);
-    border-top-color: #B5003A;
-}
-
 #main-nav .dropdown-toggle::after {
     display: none;
 }
@@ -243,9 +223,142 @@ input[type=checkbox] {
     margin-top: 0;
 }
 
+/* --- Bureau (≥ 992px) : navbar horizontale, icône au-dessus du libellé --- */
 @media (min-width: 992px) {
+    #main-nav .navbar-nav .nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #777;
+        padding: 10px 12px;
+        white-space: nowrap;
+        border-top: 5px solid transparent;
+    }
+
+    #main-nav .navbar-nav .nav-link:hover {
+        color: #000;
+        border-top-color: #B5003A;
+    }
+
+    #main-nav .navbar-nav .nav-link.active,
+    #main-nav .navbar-nav .nav-link.show,
+    #main-nav .navbar-nav .nav-link.active:hover {
+        color: #fff;
+        background-color: rgba(227, 85, 130, .5);
+        border-top-color: #B5003A;
+    }
+
     #main-nav .navbar-nav > .dropdown:hover > .dropdown-menu {
         display: block;
+    }
+}
+
+/* --- Mobile / tablette (< 992px) : en-tête fixe + panneau latéral --- */
+@media (max-width: 991.98px) {
+    /* L'en-tête reste visible en haut de l'écran.
+       z-index > backdrop de l'offcanvas (1040) pour que le panneau, contenu dans l'en-tête, passe au-dessus du voile. */
+    #nav-container {
+        position: sticky;
+        top: 0;
+        z-index: 1045;
+        background-color: #fff;
+    }
+
+    #main-nav {
+        min-height: 60px;
+    }
+
+    #main-nav .logo {
+        height: 48px;
+        margin: 6px 8px 6px 0;
+    }
+
+    #main-nav .navbar-brand.brand-short {
+        font-size: 1.5rem;
+        color: #B5003A;
+        padding: 0;
+    }
+
+    #main-nav .navbar-toggler {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        font-size: 1.25rem;
+    }
+
+    #menu {
+        --bs-offcanvas-width: min(320px, 85vw);
+        font-family: "Lora", serif;
+    }
+
+    #menu .offcanvas-header {
+        border-bottom: 1px solid #E35582;
+    }
+
+    #menu .offcanvas-title {
+        font-family: 'Handlee', sans-serif;
+        color: #B5003A;
+        line-height: 1.2;
+    }
+
+    #menu .logo-small {
+        height: 40px;
+    }
+
+    #menu .offcanvas-body {
+        padding: .5rem 0;
+    }
+
+    #menu .nav-link {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-height: 48px;
+        padding: .5rem 1.25rem;
+        font-size: 1.05rem;
+        color: #333;
+        border-left: 4px solid transparent;
+        background: none;
+    }
+
+    #menu .nav-link .fa {
+        color: #E35582;
+        font-size: 1.15rem;
+    }
+
+    #menu .nav-link:hover,
+    #menu .nav-link:focus-visible {
+        background-color: rgba(227, 85, 130, .1);
+        color: #B5003A;
+    }
+
+    #menu .nav-link.active {
+        color: #B5003A;
+        font-weight: bold;
+        background-color: rgba(227, 85, 130, .15);
+        border-left-color: #B5003A;
+    }
+
+    #menu .nav-section {
+        margin-top: .5rem;
+        padding-top: .5rem;
+        border-top: 1px solid #eee;
+    }
+
+    #menu .nav-section-title {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .5rem 1.25rem;
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: #989C97;
+    }
+
+    #menu .nav-section .nav-link {
+        padding-left: 2.25rem;
     }
 }
 
@@ -305,7 +418,8 @@ td > form {
 /* ********** */
 /* ** HOME ** */
 #accueil-text {
-    margin-left: 15%;
+    margin-left: 10%;
+    margin-right: 10%;
     margin-top: 25px;
 }
 
@@ -334,19 +448,52 @@ td > form {
 
 #accueil-text p:nth-child(4) {
     margin-left: 90px;
-    margin-bottom: 0;
-}
-
-#accueil-text p:nth-child(5) {
-    margin-left: 135px;
-    margin-bottom: 0;
-    margin-top: 0;
-}
-
-#accueil-text p:nth-child(6) {
-    margin-left: 140px;
-    margin-top: 0;
     margin-bottom: 25px;
+}
+
+/* Fin de la 4e phrase : sur grand écran, à la ligne et décalée pour prolonger l'escalier */
+/*#accueil-text .accueil-suite {*/
+/*    display: block;*/
+/*    margin-left: 45px;*/
+/*}*/
+
+/* #accueil-text est un enfant direct de .row : Bootstrap 5 lui impose width: 100%,
+   qui s'ajoutait à la marge gauche (débordement horizontal). */
+#accueil > .row > #accueil-text {
+    width: auto;
+    flex: 1 1 auto;
+}
+
+/* Mobile / tablette (< 992px, même seuil que le menu) : pas d'escalier, tout est aligné.
+   L'icône est placée dans la marge pour que les lignes suivantes s'alignent sur le texte. */
+@media (max-width: 991.98px) {
+    #accueil > .row > #accueil-text {
+        margin: 1.5rem 0 1rem;
+        text-align: left;
+    }
+
+    #accueil-text p,
+    #accueil-text p:nth-child(n) {
+        position: relative;
+        margin: 0 0 1rem;
+        padding-left: 2.25rem;
+    }
+
+    #accueil-text .fa {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1.75rem;
+        margin: 0;
+        text-align: center;
+        font-size: 1.3em;
+    }
+
+    /* La 4e phrase se lit d'un seul tenant */
+    #accueil-text .accueil-suite {
+        display: inline;
+        margin-left: 0;
+    }
 }
 
 /* Carousel */
@@ -535,6 +682,132 @@ td > form {
     height: 325px;
 }
 
+/* --- Mobile (< 768px) : chaque section devient une carte (image, titre, liste, détails dépliables) --- */
+@media (max-width: 767.98px) {
+    #notremetier > .row:not(.metier-section) {
+        margin-bottom: .5rem;
+    }
+
+    #notremetier .metier-section {
+        margin: 0 0 2rem;
+        background-color: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(181, 0, 58, .15);
+    }
+
+    #notremetier .metier-section > [class*="col-"] {
+        padding: 0;
+    }
+
+    #notremetier .metier-section .img-col img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 0 !important;
+        box-shadow: none;
+    }
+
+    #notremetier .metier-section h2 {
+        font-size: 1.5rem;
+        color: #B5003A;
+        margin: 1.25rem 1.25rem .75rem;
+    }
+
+    #notremetier .metier-section ul {
+        margin: 0;
+        padding: 0 1.25rem 1.25rem;
+    }
+
+    #notremetier .metier-section ul li {
+        position: relative;
+        margin: 0 0 .35rem;
+        padding-left: 1.1rem;
+    }
+
+    #notremetier .metier-section ul li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: .6em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #E35582;
+    }
+
+    /* "Plus d'info" devient un vrai bouton */
+    #notremetier .metier-section ul li.info {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        margin-top: .75rem;
+        padding: .4rem 1rem;
+        border: 1px solid #E35582;
+        border-radius: 999px;
+        font-size: .95rem;
+    }
+
+    #notremetier .metier-section ul li.info::before {
+        display: none;
+    }
+
+    #notremetier .metier-section ul li.info[aria-expanded="true"] {
+        color: #fff;
+        background-color: #E35582;
+    }
+
+    #notremetier .metier-section ul li.info[aria-expanded="true"] .pulsing-circle {
+        animation: none;
+    }
+
+    /* Les fiches de détail s'affichent dans la carte au lieu du panneau animé */
+    #notremetier .whoooshh {
+        position: static;
+        display: none;
+        opacity: 1;
+        transition: none;
+        font-size: 1rem;
+    }
+
+    #notremetier .whoooshh.whoooshh-open {
+        display: block;
+    }
+
+    #notremetier .row .whoooshh-row {
+        margin: 0;
+        padding: 0 1rem 1rem;
+        background: none;
+        box-shadow: none;
+    }
+
+    #notremetier .whoooshh-row > [class*="col-"] {
+        padding: 0;
+    }
+
+    #notremetier .metier-content,
+    #notremetier #preparation {
+        height: auto;
+        margin: 0 0 .75rem;
+        padding: 1rem;
+        border-radius: 14px;
+    }
+
+    #notremetier .whoooshh h4 {
+        font-size: 1.1rem;
+    }
+
+    #notremetier .content-body p {
+        text-align: left;
+        margin-bottom: .5rem;
+    }
+
+    #notremetier .overlay {
+        display: none;
+    }
+}
+
 /* ** END NOTRE METIER ** */
 /* ********************** */
 
@@ -682,19 +955,39 @@ td > form {
 #contact-map {
     border: 1px solid #989C97;
     height: 460px;
-    width: 460px;
+    width: 100%;
 }
 
 #nous-h3 {
     margin-top: 0;
 }
 
+/* Adresse : les morceaux passent à la ligne proprement au lieu de déborder */
 #contact-add {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: .25rem;
     border-left: 1px solid #B5003A;
     font-size: 1.1em;
+    font-style: normal;
     margin-bottom: 20px;
     padding: 20px;
-    margin-left: 70px;
+    margin-left: clamp(0px, 6vw, 70px);
+}
+
+/* Sur petit écran : pas de liseré rose, l'adresse et le formulaire prennent toute la largeur,
+   la carte passe sous le formulaire */
+@media (max-width: 991.98px) {
+    #contact-add {
+        border-left: 0;
+        margin-left: 0;
+        padding: 0 0 20px;
+    }
+
+    #contact-map {
+        height: 300px;
+    }
 }
 
 #contact-add .numbers {
@@ -1092,14 +1385,6 @@ footer {
         font-size: .95rem;
     }
 
-    #main-nav .navbar-brand {
-        display: none;
-    }
-
-    .logo {
-        height: 50px;
-    }
-
     .whoooshh {
         font-size: 1.1em;
     }
@@ -1107,27 +1392,9 @@ footer {
     .whoooshh h4 {
         font-size: 1.3em;
     }
-
-    /* contact */
-    #contact-map {
-        display: none;
-    }
-
-    #contact-add-form {
-        border-left: 1px solid #B5003A;
-        margin-bottom: 20px;
-        padding: 20px;
-        margin-left: 70px;
-    }
 }
 
 @media all and (max-width: 767px) {
-    /* navigation */
-    #main-nav .navbar-nav .nav-link:hover {
-        color: #777;
-        border-top-color: transparent;
-    }
-
     /* nous trouver */
     #noustrouver .table-responsive {
         font-size: 1.2em;
@@ -1154,23 +1421,6 @@ footer {
     }
 
 
-    /* notre metier */
-    .info {
-        display: none;
-    }
-
-    #notremetier .img-col {
-        display: none;
-    }
-
-    .whoooshh {
-        display: none;
-    }
-
-    #notremetier .overlay {
-        display: none;
-    }
-
     /* calendrier */
     #legend {
         display: none;
@@ -1184,57 +1434,25 @@ footer {
 
 }
 
-@media all and (max-width: 520px) {
-    #carousel-home {
-        display: none;
+/* Carrousel sur mobile/tablette : hauteur proportionnelle à l'écran, images recadrées pour remplir la zone */
+@media (max-width: 767.98px) {
+    .carousel-img {
+        height: clamp(200px, 60vw, 400px);
+        border-radius: 14px;
+        background-size: cover !important;
     }
 
-    /* home */
-    #accueil-text {
-        font-size: .8em;
-        margin: 10px;
+    #carousel-home .carousel-control-prev,
+    #carousel-home .carousel-control-next {
+        width: 15%;
+        font-size: 1.6em;
     }
-
-    #accueil-text > p {
-        margin-left: 0;
-    }
-
-    #accueil-text p:nth-child(2) {
-        margin-left: 0;
-    }
-
-    #accueil-text p:nth-child(3) {
-        margin-left: 0;
-    }
-
-    #accueil-text p:nth-child(4) {
-        margin-left: 0;
-    }
-
-    #accueil-text p:nth-child(5) {
-        margin-left: 0;
-    }
-
-    #accueil-text p:nth-child(6) {
-        margin-left: 0;
-    }
-
 }
 
 @media all and (max-width: 420px) {
     /* nous trouver */
     #noustrouver .table-responsive {
         font-size: 1em;
-    }
-
-
-    /* contact */
-    #contact-add {
-        margin-left: 10px;
-    }
-
-    #contact-add-form {
-        margin-left: 10px;
     }
 }
 

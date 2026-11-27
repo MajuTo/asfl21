@@ -10,11 +10,11 @@
             <h1>Que me propose ma sage femme libérale ?</h1>
         </div>
     </div>
-    <div class="row">
-        <div class="col-sm-6 img-col">
+    <div class="row metier-section">
+        <div class="col-md-6 img-col">
             <img class="img-fluid rounded" src="{{ asset('assets/img/notre-metier/Pendant_la_grossesse.jpg') }}" alt="pendant la grossesse">
         </div>
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <h2>Pendant ma grossesse</h2>
             <ul>
                 <li>Entretien pré natal</li>
@@ -23,13 +23,13 @@
                 <li>Massages pré-nataux/massages bébé</li>
                 <li>Suivi médical de grossesse</li>
                 <li>Surveillance de la grossesse</li>
-                <li class="info" data-whoooshh="whoooshh-grossesse" id="info-grossesse"><i class="fa fa-circle-o pulsing-circle"></i> Plus d'info...</li>
+                <li class="info" data-whoooshh="whoooshh-grossesse" id="info-grossesse" role="button" tabindex="0" aria-controls="whoooshh-grossesse" aria-expanded="false"><i class="fa fa-circle-o pulsing-circle" aria-hidden="true"></i> <span class="info-label">Plus d'info...</span></li>
             </ul>
         </div>
         <span class="whoooshh" id="whoooshh-grossesse">
 {{--            <div class="text-end"><span class="whoooshh-close" data-whoooshh="whoooshh-grossesse">Fermer X</span></div>--}}
             <div class="row whoooshh-row">
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content" id="prenatale">
                         <h4 class="content-head">Entretien pré natal</h4>
                         <div class="content-body">
@@ -43,7 +43,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content" id="preparation">
                         <h4 class="content-head">Préparation à la naissance</h4>
                         <div class="content-body">
@@ -55,7 +55,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <!-- <div class="metier-content" id="suivi">
                         <h4 class="content-head">Suivi médical de grossesse </h4>
                         <div class="content-body">
@@ -79,23 +79,23 @@
         </span>
     </div>
 
-    <div class="row">
-        <div class="col-sm-6">
+    <div class="row metier-section">
+        <div class="col-md-6">
             <h2>Après mon accouchement</h2>
             <ul>
                 <li>Visite post-accouchement à domicile</li>
                 <li>Consultation post-natale</li>
                 <li>Rééducation du périnée</li>
-                <li class="info" data-whoooshh="whoooshh-accouchement" id="info-accouchement"><i class="fa fa-circle-o pulsing-circle"></i> Plus d'info...</li>
+                <li class="info" data-whoooshh="whoooshh-accouchement" id="info-accouchement" role="button" tabindex="0" aria-controls="whoooshh-accouchement" aria-expanded="false"><i class="fa fa-circle-o pulsing-circle" aria-hidden="true"></i> <span class="info-label">Plus d'info...</span></li>
             </ul>
         </div>
-        <div class="col-sm-6 img-col">
+        <div class="col-md-6 img-col order-first order-md-0">
             <img class="img-fluid rounded" src="{{ asset('assets/img/notre-metier/Apres_accouchement.jpg') }}" alt="après l'accouchement">
         </div>
         <span class="whoooshh" id="whoooshh-accouchement">
 {{--            <div class="text-end"><span class="whoooshh-close" data-whoooshh="whoooshh-accouchement">Fermer X</span></div>--}}
             <div class="row whoooshh-row">
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Visite post-accouchement à domicile</h4>
                         <div class="content-body">
@@ -103,7 +103,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Consultation post-natale</h4>
                         <div class="content-body">
@@ -111,7 +111,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Rééducation du périnée</h4>
                         <div class="content-body">
@@ -123,11 +123,11 @@
         </span>
     </div>
 
-    <div class="row">
-        <div class="col-sm-6 img-col">
+    <div class="row metier-section">
+        <div class="col-md-6 img-col">
             <img class="img-fluid rounded" src="{{ asset('assets/img/notre-metier/Et_apres.jpg') }}" alt="et ensuite ?">
         </div>
-        <div class="col-sm-6">
+        <div class="col-md-6">
             <h2>Et ensuite ?</h2>
             <ul>
                 <li>Visite post-natale</li>
@@ -135,13 +135,13 @@
                 <li>Sexologie</li>
                 <li>Osthéopathie</li>
                 <li>Rééducation périnéale</li>
-                <li class="info" data-whoooshh="whoooshh-ensuite" id="info-ensuite"><i class="fa fa-circle-o pulsing-circle"></i> Plus d'info...</li>
+                <li class="info" data-whoooshh="whoooshh-ensuite" id="info-ensuite" role="button" tabindex="0" aria-controls="whoooshh-ensuite" aria-expanded="false"><i class="fa fa-circle-o pulsing-circle" aria-hidden="true"></i> <span class="info-label">Plus d'info...</span></li>
             </ul>
         </div>
         <span class="whoooshh" id="whoooshh-ensuite">
 {{--            <div class="text-end"><span class="whoooshh-close" data-whoooshh="whoooshh-ensuite">Fermer X</span></div>--}}
             <div class="row whoooshh-row">
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Visite post-natale</h4>
                         <div class="content-body">
@@ -149,7 +149,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Suivi gynécologique</h4>
                         <div class="content-body">
@@ -157,7 +157,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Sexologie</h4>
                         <div class="content-body">
@@ -165,7 +165,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Osthéopathie</h4>
                         <div class="content-body">
@@ -173,7 +173,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-md-4">
                     <div class="metier-content">
                         <h4 class="content-head">Rééducation périnéale</h4>
                         <div class="content-body">
@@ -188,20 +188,44 @@
 @endsection
 @section('script')
     <script>
-        document.querySelectorAll('.info')?.forEach(el => {
-            el.addEventListener('click', e => {
-                document.querySelector('.whoooshh')?.classList.remove('whoooshh-active')
-                document.getElementById('overlay')?.classList.add('overlay')
-                document.getElementById(e.target.dataset.whoooshh)?.classList.add('whoooshh-active')
-            })
-        })
-        // document.querySelector('.whoooshh-close')?.addEventListener('click', e => {
-        //     document.getElementById(e.target.dataset.whoooshh)?.classList.remove('whoooshh-active')
-        //     document.getElementById('overlay')?.classList.remove('overlay')
-        // })
-        document.getElementById('overlay').addEventListener('click', () => {
-            document.querySelector('.whoooshh-active')?.classList.remove('whoooshh-active')
-            document.getElementById('overlay')?.classList.remove('overlay')
-        })
+        (() => {
+            const overlay = document.getElementById('overlay');
+            const isMobile = () => window.matchMedia('(max-width: 767.98px)').matches;
+
+            const closeDesktopPanels = () => {
+                document.querySelectorAll('.whoooshh-active').forEach(p => p.classList.remove('whoooshh-active'));
+                overlay.classList.remove('overlay');
+            };
+
+            const toggle = trigger => {
+                const panel = document.getElementById(trigger.dataset.whoooshh);
+                if (!panel) return;
+
+                if (isMobile()) {
+                    // Mobile : les fiches se déplient dans la carte
+                    const open = panel.classList.toggle('whoooshh-open');
+                    trigger.setAttribute('aria-expanded', open);
+                    trigger.querySelector('.info-label').textContent = open ? 'Moins d\'info' : 'Plus d\'info...';
+                } else {
+                    // Bureau : panneau animé par-dessus la page
+                    closeDesktopPanels();
+                    overlay.classList.add('overlay');
+                    panel.classList.add('whoooshh-active');
+                }
+            };
+
+            document.querySelectorAll('.info').forEach(el => {
+                el.addEventListener('click', () => toggle(el));
+                el.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggle(el);
+                    }
+                });
+            });
+
+            overlay.addEventListener('click', closeDesktopPanels);
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDesktopPanels(); });
+        })();
     </script>
 @endsection

@@ -4,19 +4,18 @@
 @extends('layouts.index')
 @section('content')
     <!-- Page Title -->
-    <div class="content-container">
-        <div class="row">
-            <div class="col-sm-12">
-                <h1>Contactez nous</h1>
-                <div class="row">
-                    <p id="contact-add">Association des Sages-Femmes Libérales de Côte d'Or, &nbsp; <span class="numbers">27 A Boulevard des Bourroches, 21000 DIJON</span>, &nbsp; Tel: <span class="numbers">06 11 10 27 04</span></p>
-                </div>
-            </div>
-        </div>
+    <h1>Contactez nous</h1>
+
+    <address id="contact-add">
+        <span class="contact-name">Association des Sages-Femmes Libérales de Côte d'Or</span>
+        <span class="numbers">27 A Boulevard des Bourroches, 21000 DIJON</span>
+        <span>Tél : <a class="numbers" href="tel:+33611102704">06 11 10 27 04</a></span>
+    </address>
 
     <!-- Contact Us -->
-        <div class="row">
-            <div class="col-sm-7" id="contact-add-form">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div id="contact-add-form">
                 {{ Aire::open()->route('sendcontact') }}
                     {{ Aire::input('name', 'Votre nom*')->placeholder('Votre nom ...')->required() }}
                     {{ Aire::email('email', 'Votre email*')->placeholder('Votre email ...')->required() }}
@@ -27,11 +26,11 @@
                     <x-honeypot />
                     {{ Aire::submit('Envoyer')->addClass('float-end btn btn-pink') }}
                 {{ Aire::close() }}
-
             </div>
-            <div class="col-sm-5">
-                <div class="map" id="contact-map"></div>
-            </div>
+        </div>
+        {{-- À droite du formulaire sur grand écran, en dessous sur mobile/tablette --}}
+        <div class="col-lg-5">
+            <div class="map" id="contact-map"></div>
         </div>
     </div>
 @endsection
