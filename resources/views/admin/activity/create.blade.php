@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
     {{ Aire::open()->route('admin.activity.store') }}
         {{ Aire::bind($activity) }}
         {{ Aire::input('activityName', 'Nom')->placeholder("Nom de l'activité...")->required() }}

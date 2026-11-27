@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
 <div class="row">
     {{ Aire::open()->route('admin.user.store') }}
         <div class="col-sm-6">

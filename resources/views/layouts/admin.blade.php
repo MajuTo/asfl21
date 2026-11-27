@@ -1,38 +1,25 @@
-<!DOCTYPE html>
-<html lang="fr">
-    <head>
-        <!-- HEADER -->
-        @include('includes.head')
-    </head>
-    <body>
-        <div class="container">
-            <!-- NAVIGATION -->
-            @include('includes.nav')
-            <!-- Flash messages -->
-            @include('includes.alert')
-            <!-- BODY CONTENT -->
-            <div id="content-container">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <h1>Tableau de bord Admin</h1>
-                        <hr>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                        @include('admin.menu')
-                    </div>
-                    <div class="col-sm-10">
-                        @yield('content')
-                    </div>
-                </div>
-            </div>
-            <!-- FOOTER -->
-            @include('includes.footer')
+{{-- Layout admin : hérite du layout principal (head, navigation, footer, scripts)
+     et n'ajoute que sa partie propre : titre du tableau de bord + menu latéral.
+     Les vues admin remplissent la section "admin-content". --}}
+@extends('layouts.index')
+
+@section('title')
+    <title>ASFL21, Administration</title>
+@endsection
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <h1>Tableau de bord Admin</h1>
+            <hr>
         </div>
-        <!-- Javascipts -->
-        @include('includes.scripts')
-        <!-- Custom scripts -->
-        @yield('script')
-    </body>
-</html>
+    </div>
+    <div class="row">
+        <div class="col-sm-2">
+            @include('admin.menu')
+        </div>
+        <div class="col-sm-10">
+            @yield('admin-content')
+        </div>
+    </div>
+@endsection

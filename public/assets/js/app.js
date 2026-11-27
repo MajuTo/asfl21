@@ -8,18 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
             setTimeout(() => alert.remove(), 500);
         }, 5000);
     });
-    sizeContent();
     init_erasers();
 });
-window.addEventListener('resize', sizeContent);
-function sizeContent() {
-    const container = document.getElementById("content-container");
-    if (container) {
-        container.style.minHeight = (window.innerHeight - 160) + "px";
-    }
-}
-
-//Dynamically assign height
 
 // Confirm delete
 function init_erasers(){

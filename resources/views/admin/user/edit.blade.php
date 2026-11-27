@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
 <div class="row">
         <div class="col-sm-8 offset-sm-2">
             <ul class="nav nav-pills nav-justified mb-3" role="tablist">

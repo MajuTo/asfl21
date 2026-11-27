@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
 	<h2>Gestion des messages</h2>
 	<table class="table table-sm table-hover">
 		<thead>

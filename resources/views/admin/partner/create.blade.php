@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
     {{ Aire::open()->multipart()->route('admin.partner.store') }}
         {{ Aire::bind($partner) }}
         {{ Aire::input('partnerName', 'Nom')->required()->placeholder("Nom du partenaire...") }}

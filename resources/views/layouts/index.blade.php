@@ -1,34 +1,26 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head title="ASFL21">
-        <!-- HEADER -->
+    <head>
         @include('includes.head')
         @yield('css')
     </head>
-    <body>
-        <!-- NAVIGATION -->
-        <div class="container" id="nav-container">
+    {{-- Layout "sticky footer" : la colonne flex occupe toute la hauteur de l'écran,
+         <main> prend la place restante, le footer reste donc en bas sans calcul JS. --}}
+    <body class="d-flex flex-column min-vh-100">
+        <header class="container" id="nav-container">
             @include('includes.nav')
-        </div>
+        </header>
 
-        <!-- Flash messages -->
-        @include('includes.alert')
-
-        <!-- BODY CONTENT -->
-        <div class="container" id="content-container">
+        <main class="container flex-grow-1" id="content-container">
+            @include('includes.alert')
             @yield('content')
-        </div>
+        </main>
 
-
-        <!-- FOOTER -->
         <div class="container" id="footer-container">
             @include('includes.footer')
         </div>
 
-        <!-- Javascipts -->
         @include('includes.scripts')
-
-        <!-- Custom scripts -->
         @yield('script')
     </body>
 </html>

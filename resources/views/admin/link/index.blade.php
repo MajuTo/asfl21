@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
 	<div class="row">
 		<div class="col-sm-6">
 			<h2>Gestion des liens</h2>

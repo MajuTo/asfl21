@@ -34,17 +34,20 @@ body {
     font-size: 1rem;
 }
 
+/* Hauteur "dynamique" : suit la barre d'adresse des navigateurs mobiles
+   (min-vh-100 = 100vh reste le repli pour les navigateurs plus anciens) */
+@supports (min-height: 100dvh) {
+    body.min-vh-100 {
+        min-height: 100dvh !important;
+    }
+}
+
 a {
     text-decoration: none;
 }
 
 .text-justify {
     text-align: justify;
-}
-
-.container-fluid {
-    margin-left: 50px;
-    margin-right: 50px;
 }
 
 .overflow-auto {

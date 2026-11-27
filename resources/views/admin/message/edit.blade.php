@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
     {{ Aire::open()->route('admin.message.update', $message->id)->put() }}
         {{ Aire::bind($message) }}
         {{ Aire::input('title', 'Titre')->placeholder('Titre...')->required() }}

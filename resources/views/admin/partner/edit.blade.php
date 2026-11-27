@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
     {{ Aire::open()->multipart()->route('admin.partner.update', $partner->id)->put() }}
         {{ Aire::bind($partner) }}
         {{ Aire::input('partnerName', 'Nom')->placeholder("Nom du lien...")->required() }}

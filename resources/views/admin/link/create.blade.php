@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
     {{ Aire::open()->route('admin.link.store') }}
         {{ Aire::bind($link) }}
         {{ Aire::input('linkName', 'Nom')->placeholder("Nom du lien...")->required() }}

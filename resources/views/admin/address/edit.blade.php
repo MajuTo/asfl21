@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('content')
+@section('admin-content')
 <div class="content-container">
     <div class="col-sm-6 offset-sm-4">
         <h3>Modification d'une adresse de {{ $user->firstname }}</h3>
