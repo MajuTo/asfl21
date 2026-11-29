@@ -4,33 +4,36 @@
 @extends('layouts.index')
 @section('content')
 <section id="liensutile">
-    <div class="row">
-        <div class="col-sm-6">
-            <img class="img-fluid rounded" src="{{ asset('assets/img/pregnant-collection/pregant-little-girl.jpg') }}" alt="femme enceinte avec petite fille">
+    <div class="row g-4">
+        {{-- Image à côté de la liste (masquée sous 992px) --}}
+        <h1>Liens utiles</h1>
+        <p class="liens-intro">Des adresses de confiance pour vous accompagner avant, pendant et après votre grossesse.</p>
+        <div class="col-lg-5 d-none d-lg-block">
+            <img class="img-fluid rounded liensutile-img" src="{{ asset('assets/img/pregnant-collection/pregant-little-girl.jpg') }}" alt="femme enceinte avec petite fille">
         </div>
-    	<div class="col-sm-6">
-    	<h1>Liens utiles</h1>
-            <table class="table table-sm" id="liensutile-table">
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th>Adresse</th>
-                        <th>Téléphone</th>
-                        <th>Lien</th>
-                    </tr>
-                </thead>
-                <tbody>
-    	    	@foreach($links as $link)
-                <tr>
-                    <td>{{ $link->linkName }}</td>
-                    <td>{{ $link->address . ' ' . $link->zipCode . ' ' . $link->city }}</td>
-                    <td>{{ $link->phone }}</td>
-    	    		<td><a href="{{ $link->link }}" target="_blank">Lien <i class="fa fa-arrow-right"></i></a></td>
-                </tr>
-    	    	@endforeach
-                </tbody>
-            </table>
-	    </div>
+        <div class="col-lg-7">
+
+            @if($links->isNotEmpty())
+                @foreach($links as $link)
+                    <div>
+                        <a href="{{ $link->link }}" target="_blank" rel="noopener noreferrer">{{ $link->linkName }}</a>
+                        <div class="lien-meta">
+                                <span>
+                                @if($link->fullAddress())
+                                    <i class="fa fa-map-marker" aria-hidden="true"></i> {{ $link->fullAddress() }}
+                                @endif
+                                </span>
+                            @if($link->formattedPhone())
+                                <a href="{{ $link->phoneHref() }}"><i class="fa fa-phone" aria-hidden="true"></i> {{ $link->formattedPhone() }}</a>
+                            @endif
+                        </div>
+                    </div>
+                    @if(!$loop->last)<hr>@endif
+                @endforeach
+            @else
+                <p class="text-center">Aucun lien pour le moment.</p>
+            @endif
+        </div>
     </div>
 </section>
 @endsection

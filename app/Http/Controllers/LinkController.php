@@ -7,6 +7,7 @@ use App\Link;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Response;
 
 class LinkController extends Controller
 {
@@ -19,11 +20,11 @@ class LinkController extends Controller
     {
         if($this->isAdminRequest()){
             return view('admin.link.index', [
-                'links' => Link::orderBy('linkName')->paginate(10)
+                'links' => Link::query()->orderBy('linkName')->paginate(10)
             ]);
         }else{
             return view('link.index', [
-                'links' => Link::all()
+                'links' => Link::query()->orderBy('linkName')->get(),
             ]);
         }
     }
@@ -34,7 +35,7 @@ class LinkController extends Controller
      *
      * @return View
      */
-    public function create()
+    public function create(): View
     {
         return view('admin.link.create', [
             'link'   => new Link()
@@ -47,11 +48,11 @@ class LinkController extends Controller
      *
      * @return RedirectResponse
      */
-    public function store()
+    public function store(): RedirectResponse
     {
         $rules = array(
-            'linkName'  => 'required',
-            'link' 		=> 'required|unique:links'
+            'linkName'    => 'required|max:255',
+            'link' 		  => 'required|url|unique:links',
         );
 
         $validation = validator()->make(request()->all(), $rules);
@@ -78,7 +79,7 @@ class LinkController extends Controller
      * @param  int  $id
      * @return Response
      */
-    public function show($id)
+    public function show(int $id): Response
     {
         //
     }
@@ -90,10 +91,10 @@ class LinkController extends Controller
      * @param  int  $id
      * @return View
      */
-    public function edit($id)
+    public function edit(int $id): View
     {
         return view('admin.link.edit',[
-            'link' => Link::find($id)
+            'link' => Link::query()->find($id)
         ]);
     }
 
@@ -105,11 +106,11 @@ class LinkController extends Controller
      * @return RedirectResponse
      * @throws BindingResolutionException
      */
-    public function update($id)
+    public function update(int $id) : RedirectResponse
     {
         $rules = array(
-            'linkName'  => 'required',
-            'link' 		=> 'required|unique:links,link,'.$id
+            'linkName'    => 'required|max:255',
+            'link' 		  => 'required|url|unique:links,link,'.$id,
         );
 
         $validation = validator()->make(request()->all(), $rules);
@@ -119,7 +120,7 @@ class LinkController extends Controller
             return back()->withErrors($validation)->withInput();
         }
 
-        $link = Link::find($id);
+        $link = Link::query()->find($id);
 
         //Sauvegarde
         $link->update(request()->all());
@@ -136,7 +137,7 @@ class LinkController extends Controller
      * @param  int $id
      * @return RedirectResponse
      */
-    public function destroy($id)
+    public function destroy(int $id): RedirectResponse
     {
         Link::destroy($id);
         Alert::add("alert-success", "Le lien a bien été supprimé");

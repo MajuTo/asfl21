@@ -942,8 +942,36 @@ td > form {
 
 /* ****************** */
 /* ** LIENS UTILES ** */
-#liensutile-table {
-    font-size: .9em;
+.liens-intro {
+    text-align: center;
+    color: #777;
+    margin: -10px auto 1.5rem;
+}
+
+#liensutile hr {
+    margin: 0.5rem 0;
+}
+
+/* L'image reste visible à côté de la liste pendant le défilement */
+.liensutile-img {
+    position: sticky;
+    top: 1rem;
+}
+
+/* Adresse et téléphone sur une même ligne, qui passe à la ligne si nécessaire */
+.lien-meta {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    justify-content: space-between;
+    row-gap: .1rem;
+    margin-top: .2rem;
+    font-size: .85rem;
+    color: #555;
+}
+
+.lien-meta .fa {
+    color: #E35582;
 }
 
 /* ** END LIENS UTILES ** */
@@ -1414,11 +1442,6 @@ footer {
         display: none;
     }
 
-
-    /* liens utiles */
-    #liensutile img {
-        display: none;
-    }
 
 
     /* calendrier */
